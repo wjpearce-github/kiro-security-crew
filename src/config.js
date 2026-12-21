@@ -2,8 +2,8 @@
 module.exports = {
   port: Number(process.env.PORT) || 3000,
 
-  // Left on from local development.
-  debug: true,
+  // Off unless LABTRACK_DEBUG=true is set (local development only).
+  debug: process.env.LABTRACK_DEBUG === 'true',
 
   // Lets any site call the API from a browser.
   allowedOrigin: '*',
