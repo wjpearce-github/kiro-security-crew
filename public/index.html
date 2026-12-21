@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabTrack</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LabTrack</h1>
+      <p>Track the cloud security labs you've finished.</p>
+    </header>
+
+    <form id="add-lab">
+      <input id="title" name="title" placeholder="New lab, e.g. Rotate access keys" required>
+      <select id="track" name="track">
+        <option>Cloud</option>
+        <option>Identity</option>
+        <option>DevSecOps</option>
+        <option>General</option>
+      </select>
+      <button type="submit">Add lab</button>
+    </form>
+
+    <ul id="labs"></ul>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
