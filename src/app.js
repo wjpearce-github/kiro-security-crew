@@ -47,7 +47,10 @@ function createApp({ store = createStore() } = {}) {
     }
     const token = store.createSession(username.trim());
     res.cookie(config.session.cookieName, token, {
-      maxAge: config.session.maxAgeMs
+      maxAge: config.session.maxAgeMs,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax'
     });
     res.json({ username: username.trim() });
   });
