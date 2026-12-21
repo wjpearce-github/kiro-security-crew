@@ -6,6 +6,18 @@ const { createStore } = require('./store');
 function createApp({ store = createStore() } = {}) {
   const app = express();
 
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.set({
+      'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'",
+      'Strict-Transport-Security': 'max-age=15552000; includeSubDomains',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer'
+    });
+    next();
+  });
+
   app.use(express.json());
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
