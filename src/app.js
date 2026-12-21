@@ -11,8 +11,12 @@ function createApp({ store = createStore() } = {}) {
 
   // Cross-origin access for the API.
   app.use('/api', (req, res, next) => {
-    res.set('Access-Control-Allow-Origin', config.allowedOrigin);
-    res.set('Access-Control-Allow-Credentials', 'true');
+    const origin = req.headers.origin;
+    if (origin && config.allowedOrigins.includes(origin)) {
+      res.set('Access-Control-Allow-Origin', origin);
+      res.set('Access-Control-Allow-Credentials', 'true');
+      res.vary('Origin');
+    }
     next();
   });
 

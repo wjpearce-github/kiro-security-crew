@@ -5,8 +5,8 @@ module.exports = {
   // Left on from local development.
   debug: true,
 
-  // Lets any site call the API from a browser.
-  allowedOrigin: '*',
+  // Sites allowed to call the API from a browser (comma-separated ALLOWED_ORIGINS). Empty means none.
+  allowedOrigins: (process.env.ALLOWED_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean),
 
   session: {
     cookieName: 'labtrack_session',
